@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Edukasi PKN - Budaya Indonesia</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-red: #D32F2F;
+            --primary-white: #F8F9FA;
+            --gold: #FFC107;
+            --brown: #795548;
+            --batik-pattern: url('data:image/svg+xml;utf8,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><path d="M30 0l30 30-30 30L0 30z" fill="%23FFFFFF" fill-opacity="0.03"/></svg>');
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--primary-white);
+            background-image: var(--batik-pattern);
+            color: #333;
+        }
+
+        /* Utility Classes */
+        .text-merah { color: var(--primary-red) !important; }
+        .text-emas { color: var(--gold) !important; }
+        .bg-merah { background-color: var(--primary-red) !important; color: white; }
+        .bg-coklat { background-color: var(--brown) !important; color: white; }
+        
+        /* Navbar */
+        .navbar-custom {
+            background-color: var(--primary-red);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+
+        /* Cards */
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+            background: white;
+            border-bottom: 5px solid var(--primary-red);
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+        }
+        .card-custom img {
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        /* Buttons */
+        .btn-custom {
+            border-radius: 25px;
+            font-weight: 600;
+            padding: 10px 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary-custom {
+            background-color: var(--primary-red);
+            border: 2px solid var(--primary-red);
+            color: white;
+        }
+        .btn-primary-custom:hover {
+            background-color: white;
+            color: var(--primary-red);
+        }
+        .btn-emas-custom {
+            background-color: var(--gold);
+            border: 2px solid var(--gold);
+            color: var(--brown);
+        }
+        .btn-emas-custom:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        /* Sections */
+        .page-section {
+            display: none; /* Hidden by default, toggled via JS */
+            padding: 40px 0;
+            animation: fadeIn 0.5s;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- NEW LOGIN PAGE STYLES --- */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Rich warm dark red background */
+            background: radial-gradient(circle at center, #8F1F1F 0%, #4A0E0E 100%);
+            background-image: var(--batik-pattern), radial-gradient(circle at center, #8F1F1F 0%, #4A0E0E 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-title-container {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title-pancasila {
+            font-family: 'Nunito', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin: 0;
+            /* Stroke effect */
+            -webkit-text-stroke: 2px #B7382B;
+            text-shadow: 0px 6px 0px #821D12, 0px 10px 15px rgba(0,0,0,0.5);
+        }
+
+        .title-adventure {
+            font-family: 'Nunito', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #FFE600; /* Bright yellow */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin: 0;
+            /* Stroke effect */
+            -webkit-text-stroke: 2px #FFFFFF;
+            text-shadow: 0px 6px 0px #C98200, 0px 10px 15px rgba(0,0,0,0.5);
+        }
+
+        .subtitle-login {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .wood-board {
+            background-color: #6C4226; /* Dark wood outer */
+            border: 4px solid #3F2311;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 15px 0px #3F2311, 0 25px 30px rgba(0,0,0,0.6);
+            position: relative;
+            z-index: 5;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .wood-board-inner {
+            background-color: #8C5632; /* Lighter wood inner */
+            border: 3px solid #57331A;
+            border-radius: 15px;
+            padding: 35px 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .board-title {
+            color: white;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1.6rem;
+            text-shadow: 2px 2px 0px #57331A;
+            line-height: 1.3;
+            margin-bottom: 25px;
+        }
+
+        .input-wood-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-wood {
+            background-color: #57331A; /* Dark brown for input */
+            border: 3px solid #432512;
+            color: white;
+            border-radius: 50px;
+            padding: 15px 20px 15px 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            width: 100%;
+            box-shadow: inset 0 3px 5px rgba(0,0,0,0.3);
+            transition: all 0.2s;
+        }
+        
+        .input-wood::placeholder {
+            color: #A47D61;
+        }
+
+        .input-wood:focus {
+            background-color: #432512;
+            border-color: #FFC107;
+            outline: none;
+            box-shadow: inset 0 3px 5px rgba(0,0,0,0.5), 0 0 10px rgba(255,193,7,0.5);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #FFC107;
+            font-size: 1.2rem;
+            z-index: 2;
+        }
+
+        .btn-play {
+            background: linear-gradient(180deg, #FFE600 0%, #FFC107 100%);
+            border: 3px solid #FFFFFF;
+            border-radius: 50px;
+            color: #8C5632;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            padding: 12px 30px;
+            width: 100%;
+            box-shadow: 0 8px 0px #C98200, 0 12px 15px rgba(0,0,0,0.4);
+            text-transform: uppercase;
+            transition: all 0.1s ease-in-out;
+            cursor: pointer;
+        }
+
+        .btn-play:active {
+            transform: translateY(8px);
+            box-shadow: 0 0px 0px #C98200, 0 5px 10px rgba(0,0,0,0.4);
+        }
+
+        /* Decorative Orbs */
+        .glowing-orb {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #FFF;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.4);
+            animation: floatOrb 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translateY(0px) scale(1); opacity: 0.6; }
+            100% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+        }
+
+        /* Emoji Decorations */
+        .deco-emoji {
+            position: absolute;
+            font-size: 80px;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.4));
+            z-index: 6;
+        }
+
+        .deco-left-char { bottom: -20px; left: -50px; }
+        .deco-right-char { bottom: -20px; right: -50px; }
+        .deco-bg-left { top: -40px; left: -40px; font-size: 90px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)) grayscale(20%); opacity: 0.9;}
+        .deco-bg-right { top: 20px; right: -60px; font-size: 70px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5));}
+
+
+        /* Game UI */
+        .game-image-container {
+            width: 100%;
+            height: 300px;
+            background-color: #eee;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 4px solid var(--brown);
+        }
+        .game-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .option-btn {
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            border: 2px solid var(--brown);
+            background-color: white;
+            color: var(--brown);
+            transition: all 0.2s;
+        }
+        .option-btn:hover {
+            background-color: var(--gold);
+            border-color: var(--gold);
+        }
+        .option-btn.correct {
+            background-color: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+        .option-btn.wrong {
+            background-color: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+        
+        .score-board {
+            background: var(--gold);
+            color: var(--brown);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* Title Header */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-red);
+            font-weight: 700;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--gold);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Floating Audio Button */
+        .music-btn {
+            position: fixed; bottom: 20px; right: 20px; z-index: 1000;
+            width: 50px; height: 50px; border-radius: 50%; background-color: #333; color: white;
+            border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); font-size: 20px; cursor: pointer;
+            transition: 0.3s;
+        }
+        .music-btn:hover { background-color: var(--gold); color: #333; transform: scale(1.1); }
+        
+        /* Responsive adjustments for Login */
+        @media (max-width: 576px) {
+            .title-pancasila, .title-adventure {
+                font-size: 2.5rem;
+            }
+            .deco-emoji {
+                font-size: 50px;
+            }
+            .deco-left-char { left: -20px; }
+            .deco-right-char { right: -20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tombol Musik Latar Utama -->
+    <button id="musicToggle" class="music-btn" title="Mainkan Musik">
+        <i class="fas fa-music"></i>
+    </button>
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SECTION: LOGIN (UPDATED DESIGN) -->
+    <div id="loginSection" class="login-container">
+        <!-- Glowing Orbs Background -->
+        <div class="glowing-orb" style="top: 20%; left: 15%; animation-delay: 0s;"></div>
+        <div class="glowing-orb" style="top: 30%; right: 20%; animation-delay: 1s; background-color:#FFC107;"></div>
+        <div class="glowing-orb" style="bottom: 25%; left: 25%; animation-delay: 0.5s; background-color:#FFC107;"></div>
+        <div class="glowing-orb" style="bottom: 40%; right: 15%; animation-delay: 1.5s;"></div>
+
+        <div class="container position-relative z-1">
+            
+            <div class="hero-title-container">
+                <h1 class="title-pancasila">Mari Mengenal</h1>
+                <h1 class="title-adventure">Budaya Inonesia</h1>
+                <p class="subtitle-login">Main & Belajar Keberagaman Budaya Indonesia</p>
+            </div>
+
+            <div class="row justify-content-center mt-4">
+                <div class="col-12 col-md-8 col-lg-6 position-relative">
+                    
+                    <!-- Decorative Elements (Simulating the illustrations) -->
+                    <div class="d-none d-sm-block">
+                        <div class="deco-emoji deco-bg-left">⛩️</div>
+                        <div class="deco-emoji deco-bg-right">🗡️</div>
+                    </div>
+
+                    <!-- The Wooden Board -->
+                    <div class="wood-board">
+                        
+                        <!-- Characters at the bottom corners -->
+                        <div class="deco-emoji deco-left-char">👦🏽</div>
+                        <div class="deco-emoji deco-right-char">👧🏻</div>
+
+                        <div class="wood-board-inner">
+                            <h2 class="board-title">HALO ANAK-ANAK<br>SIAP BELAJAR?</h2>
+                            
+                            <form id="loginForm">
+                                <div class="input-wood-container">
+                                    <i class="fas fa-pencil-alt input-icon"></i>
+                                    <input type="text" class="input-wood" id="playerName" placeholder="NAMA PENGGUNA" required autocomplete="off">
+                                </div>
+                                <button type="submit" class="btn-play">AYO MULAI BELAJAR!</button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- SECTION: MAIN APP (Hidden on load) -->
+    <div id="mainApp" style="display: none;">
+        
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="#" onclick="showSection('dashboardSection')">
+                    <i class="fas fa-star text-emas"></i> EduBudayaID
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border-color: rgba(255,255,255,0.5);">
+                    <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('dashboardSection')"><i class="fas fa-home"></i> Beranda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('materiSection')"><i class="fas fa-book-open"></i> Materi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="startQuiz()"><i class="fas fa-gamepad"></i> Tebak Gambar</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <span class="text-white me-3 fw-bold" id="userGreeting"><i class="fas fa-user-circle text-emas"></i> Halo, User</span>
+                        <button class="btn btn-outline-light btn-sm rounded-pill px-3" onclick="logout()">Keluar <i class="fas fa-sign-out-alt"></i></button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- SECTION: DASHBOARD -->
+        <div id="dashboardSection" class="page-section container active">
+            
+            <!-- Hero Banner -->
+            <div class="row align-items-center bg-merah rounded-4 p-4 p-md-5 mb-5 shadow-lg position-relative overflow-hidden">
+                <div class="col-md-7 position-relative z-1">
+                    <h1 class="display-4 fw-bold mb-3 text-emas">Bhinneka Tunggal Ika</h1>
+                    <p class="lead mb-4 text-white">Selamat datang, <span id="heroName" class="fw-bold text-emas">Teman-teman</span>! Mari kita jelajahi kekayaan budaya bangsa kita dari Sabang sampai Merauke.</p>
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-emas-custom" onclick="showSection('materiSection')"><i class="fas fa-book"></i> Baca Materi</button>
+                        <button class="btn btn-outline-light rounded-pill px-4" onclick="startQuiz()"><i class="fas fa-play"></i> Main Game</button>
+                    </div>
+                </div>
+                <div class="col-md-5 text-center mt-4 mt-md-0 position-relative z-1">
+                    <!-- Placeholder using an icon for hero image to avoid broken external links -->
+                    <div style="font-size: 150px; color: var(--gold); text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                </div>
+                <!-- Decorative background elements -->
+                <div class="position-absolute top-0 end-0 opacity-10" style="font-size: 300px; transform: translate(20%, -20%);">
+                    <i class="fab fa-pagelines"></i>
+                </div>
+            </div>
+
+            <h2 class="section-title">Menu Utama</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-5">
+                    <div class="card-custom text-center p-4 cursor-pointer" onclick="showSection('materiSection')" style="cursor: pointer;">
+                        <div style="font-size: 80px; color: var(--primary-red);" class="mb-3">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <h3 class="fw-bold text-coklat">Materi Belajar</h3>
+                        <p class="text-muted">Pelajari berbagai rumah adat, pakaian, tarian, lagu daerah, dan simbol Pancasila.</p>
+                        <button class="btn btn-primary-custom mt-2">Mulai Belajar</button>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="card-custom text-center p-4 cursor-pointer" onclick="startQuiz()" style="cursor: pointer;">
+                        <div style="font-size: 80px; color: var(--gold);" class="mb-3">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h3 class="fw-bold text-coklat">Tebak Gambar</h3>
+                        <p class="text-muted">Uji pengetahuanmu tentang budaya dan Pancasila dengan game interaktif ini.</p>
+                        <button class="btn btn-emas-custom mt-2">Main Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: MATERI -->
+        <div id="materiSection" class="page-section container">
+            <h2 class="section-title">Kenali Budaya Indonesia</h2>
+            
+            <ul class="nav nav-pills nav-fill mb-4 bg-white rounded-pill p-2 shadow-sm" id="materiTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active rounded-pill fw-bold" id="rumah-tab" data-bs-toggle="pill" data-bs-target="#rumah" type="button" role="tab">Rumah Adat</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill fw-bold" id="tari-tab" data-bs-toggle="pill" data-bs-target="#tari" type="button" role="tab">Tarian Daerah</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill fw-bold" id="pakaian-tab" data-bs-toggle="pill" data-bs-target="#pakaian" type="button" role="tab">Pakaian Adat</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill fw-bold" id="lagu-tab" data-bs-toggle="pill" data-bs-target="#lagu" type="button" role="tab">Lagu Daerah</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill fw-bold" id="pancasila-tab" data-bs-toggle="pill" data-bs-target="#pancasila" type="button" role="tab">Simbol Pancasila</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill fw-bold" id="agama-tab" data-bs-toggle="pill" data-bs-target="#agama" type="button" role="tab">Agama & Kepercayaan</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="materiTabContent">
+                <!-- Tab Rumah Adat -->
+                <div class="tab-pane fade show active" id="rumah" role="tabpanel">
+                    <div class="row g-4" id="container-rumah-adat">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+                <!-- Tab Tarian -->
+                <div class="tab-pane fade" id="tari" role="tabpanel">
+                    <div class="row g-4" id="container-tarian">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+                <!-- Tab Pakaian -->
+                <div class="tab-pane fade" id="pakaian" role="tabpanel">
+                    <div class="row g-4" id="container-pakaian">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+                <!-- Tab Lagu Daerah -->
+                <div class="tab-pane fade" id="lagu" role="tabpanel">
+                    <div class="row g-4" id="container-lagu">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+                <!-- Tab Simbol Pancasila -->
+                <div class="tab-pane fade" id="pancasila" role="tabpanel">
+                    <div class="row g-4" id="container-pancasila">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+                <!-- Tab Agama & Kepercayaan -->
+                <div class="tab-pane fade" id="agama" role="tabpanel">
+                    <div class="row g-4" id="container-agama">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-emas-custom btn-lg" onclick="startQuiz()">
+                    Sudah Paham? Coba Main Game <i class="fas fa-play ms-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION: GAME QUIZ -->
+        <div id="gameSection" class="page-section container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    
+                    <!-- Game Intro -->
+                    <div id="gameIntro" class="text-center card-custom p-5">
+                        <h2 class="text-merah fw-bold mb-3">Tebak Gambar Budaya</h2>
+                        <div style="font-size: 80px; color: var(--gold);" class="mb-3">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <p class="lead mb-4">Perhatikan gambar yang muncul dan pilih jawaban yang paling tepat. Dapatkan skor tertinggimu!</p>
+                        <button class="btn btn-primary-custom btn-lg px-5" onclick="runQuiz()">Mulai Permainan</button>
+                    </div>
+
+                    <!-- Game Area -->
+                    <div id="gameArea" style="display: none;" class="card-custom p-4 p-md-5">
+                        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                            <div class="fw-bold text-muted fs-5">Soal <span id="currentQuestionNum">1</span>/<span id="totalQuestions">5</span></div>
+                            <div class="score-board"><i class="fas fa-star"></i> Skor: <span id="currentScore">0</span></div>
+                        </div>
+
+                        <h4 class="text-center fw-bold mb-4" id="questionText">Apa nama rumah adat ini?</h4>
+                        
+                        <div class="game-image-container d-flex justify-content-center align-items-center" style="background-color: #f8f9fa;">
+                            <!-- Placeholder image. In real app, this would be an actual image URL from JSON -->
+                            <img id="questionImage" src="https://placehold.co/600x400/D32F2F/FFFFFF?text=Gambar+Budaya" alt="Soal">
+                        </div>
+
+                        <div class="row" id="optionsContainer">
+                            <!-- Buttons generated by JS -->
+                        </div>
+
+                        <div id="feedbackArea" class="text-center mt-3" style="display: none; min-height: 50px;">
+                            <h4 id="feedbackText" class="fw-bold mb-3"></h4>
+                            <button id="nextBtn" class="btn btn-primary-custom px-4" onclick="nextQuestion()">Soal Selanjutnya <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Game Result -->
+                    <div id="gameResult" style="display: none;" class="card-custom p-5 text-center">
+                        <div style="font-size: 100px; color: var(--gold);" class="mb-3" id="resultIcon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h2 class="fw-bold mb-2">Permainan Selesai!</h2>
+                        <p class="fs-5 text-muted mb-4">Kerja bagus, <span id="resultName">Sobat</span>!</p>
+                        
+                        <div class="bg-light p-4 rounded-4 mb-4 border border-2 border-warning">
+                            <h3 class="fw-bold text-coklat mb-0">Skor Akhir: <span id="finalScore" class="text-merah fs-1">100</span></h3>
+                        </div>
+                        
+                        <div class="d-flex justify-content-center gap-3">
+                            <button class="btn btn-emas-custom" onclick="startQuiz()"><i class="fas fa-redo"></i> Main Lagi</button>
+                            <button class="btn btn-outline-secondary rounded-pill" onclick="showSection('dashboardSection')"><i class="fas fa-home"></i> Ke Beranda</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        
+        // --- AUDIO EFFECTS (SFX) ---
+        // Suara saat tebakan benar
+        const sfxCorrect = new Audio('https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3');
+        // Suara saat tebakan salah
+        const sfxWrong = new Audio('https://assets.mixkit.co/active_storage/sfx/2997/2997-preview.mp3');
+        // Suara saat berhasil menyelesaikan game (Skor Akhir)
+        const sfxWin = new Audio('https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3');
+
+        // --- DATA MATERI ---
+        const dataMateri = {
+            rumahAdat: [
+                { nama: "Rumah Gadang", asal: "Sumatera Barat", desc: "Memiliki bentuk atap melengkung runcing seperti tanduk kerbau.", img: "https://i.imgur.com/kR3Y92q.png" },
+                { nama: "Joglo", asal: "Jawa Tengah", desc: "Rumah tradisional dengan atap berbentuk tajug (seperti gunung) dan 4 tiang penyangga utama (soko guru).", img: "https://i.imgur.com/OW1QDtI.png" },
+                { nama: "Rumah Julang Ngapak", asal: "Jawa Barat (Sunda)", desc: "Rumah adat khas Sunda dengan bentuk atap melebar yang menyerupai sayap burung julang yang sedang mengepakkan sayap.", img: "https://i.imgur.com/3LmHtTs.png" },
+                { nama: "Honai", asal: "Papua", desc: "Berbentuk bundar dengan atap melengkung setengah bulatan seperti jamur, terbuat dari jerami.", img: "https://i.imgur.com/Aeqqvpt.png" },
+                { nama: "Tongkonan", asal: "Sulawesi Selatan", desc: "Rumah adat Toraja dengan atap melengkung menyerupai perahu.", img: "https://i.imgur.com/ia8CsCl.png" }
+            ],
+            tarian: [
+                { nama: "Tari Kecak", asal: "Bali", desc: "Tarian yang dimainkan oleh puluhan laki-laki yang duduk melingkar menyerukan kata 'cak'.", img: "https://i.imgur.com/gKeojtd.png" },
+                { nama: "Tari Saman", asal: "Aceh", desc: "Tarian suku Gayo yang mengandalkan tepukan tangan dan paha dengan tempo cepat dan kompak.", img: "https://imgur.com/A7Hd5bv.png" },
+                { nama: "Tari Jaipong", asal: "Jawa Barat (Sunda)", desc: "Tarian yang sangat populer di tanah Sunda, dikenal dengan gerakan lincah, dinamis, dan ketukan kendang yang sangat kuat.", img: "https://i.imgur.com/9N5lFQz.png" },
+                { nama: "Tari Piring", asal: "Sumatera Barat", desc: "Penari membawa piring di kedua tangan dan mengayunkannya dengan gerakan cepat tanpa jatuh.", img: "https://i.imgur.com/Xt7eDa8.png" }
+            ],
+            pakaian: [
+                { nama: "Ulos", asal: "Sumatera Utara", desc: "Kain tenun khas Batak yang sering diselempangkan di badan.", img: "https://i.imgur.com/QvR4I3E.png" },
+                { nama: "Kebaya Sunda", asal: "Jawa Barat (Sunda)", desc: "Kebaya beraksen anggun dipadukan dengan kain kebat (batik Jawa Barat) dan hiasan sanggul bagi perempuan Sunda.", img: "https://i.imgur.com/40wZSAN.png" },
+                { nama: "Kebaya", asal: "Jawa", desc: "Pakaian atasan tradisional wanita yang terbuat dari bahan tipis dipakai dengan sarung atau batik.", img: "https://i.imgur.com/0aJ1CZ1.png" },
+                { nama: "Bodo", asal: "Sulawesi Selatan", desc: "Pakaian adat wanita Bugis berbentuk segi empat dan berlengan pendek.", img: "https://i.imgur.com/WvJZ3Bd.png" }
+            ],
+            laguDaerah: [
+                { 
+                    nama: "Manuk Dadali", 
+                    asal: "Jawa Barat (Sunda)", 
+                    desc: "Lagu daerah Sunda bernuansa kepahlawanan yang menceritakan keperkasaan burung Garuda demi persatuan bangsa.", 
+                    img: "https://imgur.com/OVN95gl.png",
+                    // Ganti link di bawah ini dengan link YouTube asli Anda nanti:
+                    youtube: "https://youtu.be/RENOD--yd2c?si=fsX8Q0VhOLxXmmdY"
+                },
+                { 
+                    nama: "Bubuy Bulan", 
+                    asal: "Jawa Barat (Sunda)", 
+                    desc: "Lagu daerah Sunda melankolis yang menceritakan kesedihan mendalam dan rasa rindu pada kekasih.", 
+                    img: "https://imgur.com/OVN95gl.png",
+                    youtube: "https://youtu.be/j1iMMvpKo-4?si=GiLKKlUd0CDTpK9f"
+                },
+                { 
+                    nama: "Yamko Rambe Yamko", 
+                    asal: "Papua", 
+                    desc: "Lagu daerah bertema perjuangan dengan irama yang sangat ceria, penuh semangat, dan kompak.", 
+                    img: "https://imgur.com/im76Kfh.png",
+                    youtube: "https://youtu.be/HY_gTFciG70?si=Aruj4GaRTrtCAMMM"
+                },
+                {
+                    nama: "Soleram", 
+                    asal: "Riau", 
+                    desc: "Lagu ini mengandung pesan moral yang mendalam dari orang tua kepada anak-anaknya mengenai pentingnya menjaga kehormatan, harga diri, dan memupuk rasa cinta serta persahabatanLagu daerah bertema perjuangan dengan irama yang sangat ceria, penuh semangat, dan kompak.", 
+                    img: "https://imgur.com/3zZFCIl.png",
+                    youtube: "https://youtu.be/5DmT6N2_uE4?si=uwTP3L6ln9BFEsYV"
+                }
+            ],
+            pancasila: [
+                { nama: "Sila 1: Bintang Emas", asal: "Lambang Pancasila", desc: "Melambangkan cahaya rohani dari Tuhan Yang Maha Esa kepada setiap manusia. Bunyi Sila: 'Ketuhanan Yang Maha Esa'.", img: "https://i.imgur.com/dYQAdCW.png" },
+                { nama: "Sila 2: Rantai Emas", asal: "Lambang Pancasila", desc: "Gelang-gelang kecil yang saling mengikat melambangkan hubungan timbal balik antar manusia yang bersatu dan saling membantu agar menjadi kuat. Bunyi Sila: 'Kemanusiaan yang Adil dan Beradab'.", img: "https://i.imgur.com/Vmhhczi.png" },
+                { nama: "Sila 3: Pohon Beringin", asal: "Lambang Pancasila", desc: "Melambangkan tempat berteduh, perlindungan, dan kesatuan yang kokoh bagi seluruh rakyat Indonesia di tengah keberagaman suku bangsa. Bunyi Sila: 'Persatuan Indonesia'.", img: "https://i.imgur.com/JJwYj9N.png" },
+                { nama: "Sila 4: Kepala Banteng", asal: "Lambang Pancasila", desc: "Melambangkan hewan sosial yang suka berkumpul. Hal ini menggambarkan prinsip musyawarah, berkumpul, dan bermufakat saat mengambil keputusan bersama. Bunyi Sila: 'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan'.", img: "https://i.imgur.com/pMcHmdI.png" },
+                { nama: "Sila 5: Padi dan Kapas", asal: "Lambang Pancasila", desc: "Melambangkan kebutuhan dasar utama rakyat Indonesia, yaitu sandang (pakaian) dan pangan (makanan) sebagai syarat utama mencapai kemakmuran secara adil. Bunyi Sila: 'Keadilan Sosial bagi Seluruh Rakyat Indonesia'.", img: "https://i.imgur.com/07BiOsl.png" }
+            ],
+            agama: [
+                { nama: "Islam", asal: "Indonesia", desc: "Agama yang dipeluk oleh mayoritas masyarakat Indonesia. Tempat ibadahnya adalah Masjid, kitab sucinya Al-Qur'an, dan hari besarnya seperti Hari Raya Idul Fitri dan Idul Adha.", img: "https://imgur.com/QgYSKER.png" },
+                { nama: "Kristen Protestan", asal: "Indonesia", desc: "Tempat ibadah umat Kristen Protestan adalah Gereja. Kitab sucinya bernama Alkitab, dan hari besar keagamaannya antara lain Hari Raya Natal dan Paskah.", img: "https://imgur.com/SouftDp.png" },
+                { nama: "Klenteng", asal: "Indonesia", desc: "Kelenteng adalah tempat ibadah penganut kepercayaan tradisional Tionghoa, yang meliputi Taoisme, Konfusianisme (Konghucu), dan Buddhisme", img: "https://imgur.com/UTAhGHp.png" },
+                { nama: "Hindu", asal: "Indonesia", desc: "Tempat ibadah umat Hindu dinamakan Pura. Kitab sucinya adalah Weda, dan memiliki hari besar keagamaan utama seperti Hari Raya Nyepi dan Galungan.", img: "https://imgur.com/s3crNOJ.png" },
+                { nama: "Buddha", asal: "Indonesia", desc: "Tempat ibadah umat Buddha dinamakan Vihara. Kitab sucinya adalah Tri Pitaka, dan hari besar keagamaan utamanya adalah Hari Raya Waisak.", img: "https://imgur.com/6bgDsWS.png" }
+            ]
+        };
+
+        // --- DATA SOAL GAME ---
+        const dataSoal = [
+            {
+                pertanyaan: "Rumah adat dari Sumatera Barat yang atapnya seperti tanduk kerbau disebut?",
+                gambar: "https://i.imgur.com/kR3Y92q.png",
+                opsi: ["Rumah Joglo", "Rumah Gadang", "Rumah Honai", "Tongkonan"],
+                jawabanBenar: 1
+            },
+            {
+                pertanyaan: "Alat musik bambu tradisional dari Jawa Barat (Sunda) yang dimainkan dengan cara digoyang dinamakan...",
+                gambar: "https://imgur.com/vLAoMi6.png",
+                opsi: ["Gamelan", "Angklung", "Sasando", "Kolintang"],
+                jawabanBenar: 1
+            },
+            {
+                pertanyaan: "Tarian tradisional dari Aceh yang terkenal dengan gerakan tepuk tangan yang cepat adalah...",
+                gambar: "https://imgur.com/A7Hd5bv.png",
+                opsi: ["Tari Saman", "Tari Kecak", "Tari Piring", "Tari Pendet"],
+                jawabanBenar: 0
+            },
+            {
+                pertanyaan: "Sila kesatu Pancasila, 'Ketuhanan Yang Maha Esa', dilambangkan dengan simbol...",
+                gambar: "https://i.imgur.com/dYQAdCW.png",
+                opsi: ["Rantai Emas", "Kepala Banteng", "Pohon Beringin", "Bintang Emas"],
+                jawabanBenar: 3
+            },
+            {
+                pertanyaan: "Tarian enerjik yang diiringi ketukan kendang khas dari daerah Jawa Barat (Sunda) adalah...",
+                gambar: "https://i.imgur.com/9N5lFQz.png",
+                opsi: ["Tari Kecak", "Tari Piring", "Tari Jaipong", "Tari Pendet"],
+                jawabanBenar: 2
+            },
+            {
+                pertanyaan: "Pohon Beringin adalah simbol dari Sila ke-3 Pancasila yang bermakna sebagai...",
+                gambar: "https://i.imgur.com/JJwYj9N.png",
+                opsi: ["Kebutuhan dasar sandang pangan", "Hubungan erat antar manusia", "Tempat berteduh dan persatuan seluruh bangsa Indonesia", "Kerja sama dan gotong royong"],
+                jawabanBenar: 2
+            },
+            {
+                pertanyaan: "Senjata tradisional khas suku Jawa yang bilahnya berkelok-kelok dinamakan?",
+                gambar: "https://imgur.com/rgON2n4.png",
+                opsi: ["Mandau", "Rencong", "Keris", "Celurit"],
+                jawabanBenar: 2
+            },
+            {
+                pertanyaan: "Manakah lagu daerah di bawah ini yang berasal dari tanah Sunda (Jawa Barat) dan melambangkan gagahnya Garuda?",
+                gambar: "https://imgur.com/OVN95gl.png",
+                opsi: ["Apuse", "Yamko Rambe Yamko", "Manuk Dadali", "Ampar-ampar Pisang"],
+                jawabanBenar: 2
+            },
+            {
+                pertanyaan: "Sila ke-4 Pancasila disimbolkan dengan gambar Kepala Banteng. Apa makna penting dari simbol banteng ini?",
+                gambar: "https://i.imgur.com/pMcHmdI.png",
+                opsi: ["Kebersamaan yang adil", "Kegemaran bermusyawarah dan berkumpul mengambil keputusan", "Perlindungan hukum yang adil", "Kemakmuran masyarakat tani"],
+                jawabanBenar: 1
+            },
+            {
+                pertanyaan: "Alat musik tradisional yang dimainkan dengan cara ditiup berasal dari?",
+                gambar: "https://imgur.com/u3XaRhn.png",
+                opsi: ["Nusa Tenggara Timur", "Jawa Barat", "Papua", "Kalimantan Timur"],
+                jawabanBenar: 1
+            },
+            {
+                pertanyaan: "Kain tenun Ulos merupakan pakaian adat yang berasal dari suku...",
+                gambar: "https://i.imgur.com/QvR4I3E.png",
+                opsi: ["Minangkabau", "Sunda", "Batak", "Dayak"],
+                jawabanBenar: 2
+            },
+            {
+                pertanyaan: "Padi dan Kapas adalah simbol Pancasila sila ke-5. Padi dan Kapas ini melambangkan...",
+                gambar: "https://i.imgur.com/07BiOsl.png",
+                opsi: ["Kebutuhan dasar sandang (pakaian) and pangan (makanan) untuk kemakmuran", "Kesatuan suku bangsa", "Hubungan tali persahabatan antar manusia", "Kerohanian spiritual masyarakat"],
+                jawabanBenar: 0
+            },
+            {
+                pertanyaan: "Senjata tradisional khas Sunda (Jawa Barat) yang memiliki kelukan dan bentuk melengkung unik adalah...",
+                gambar: "https://imgur.com/rgON2n4.png",
+                opsi: ["Kujang", "Mandau", "Rencong", "Keris"],
+                jawabanBenar: 0
+            }
+        ];
+
+        
+        // Cek Session saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMateri(); // Render materi terlebih dahulu
+            
+            const currentUser = localStorage.getItem('eduGameUser');
+            if (currentUser) {
+                // Jika sudah 'login'
+                setupUserSession(currentUser);
+            } else {
+                // Jika belum, tampilkan login
+                document.getElementById('loginSection').style.display = 'flex';
+                document.getElementById('mainApp').style.display = 'none';
+            }
+        });
+
+        // Handle form login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('playerName').value.trim();
+            if (name) {
+                localStorage.setItem('eduGameUser', name);
+                setupUserSession(name);
+            }
+        });
+
+        // Fungsi setup setelah login berhasil
+        function setupUserSession(name) {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            
+            // Set nama di berbagai tempat
+            document.getElementById('userGreeting').innerHTML = `<i class="fas fa-user-circle text-emas"></i> Halo, ${name}`;
+            document.getElementById('heroName').innerText = name;
+            document.getElementById('resultName').innerText = name;
+            
+            // Tampilkan dashboard
+            showSection('dashboardSection');
+            
+            // Clear form
+            document.getElementById('playerName').value = '';
+        }
+
+        // Fungsi Logout
+        function logout() {
+            localStorage.removeItem('eduGameUser');
+            if (currentMateriAudio) currentMateriAudio.pause();
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('loginSection').style.display = 'flex';
+        }
+
+        
+        // Fungsi untuk ganti halaman (Single Page App approach)
+        function showSection(sectionId) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // Matikan lagu materi jika pengguna berpindah ke halaman selain materi
+            if (sectionId !== 'materiSection' && currentMateriAudio) {
+                currentMateriAudio.pause();
+            }
+
+            // Tampilkan yang dipilih
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Scroll ke atas
+            window.scrollTo(0,0);
+            
+            // Khusus jika masuk dashboard atau materi, reset game state
+            if(sectionId !== 'gameSection') {
+                resetGameState();
+            }
+        }
+
+        // Render card materi dari Data
+        function renderMateri() {
+            const createCard = (item) => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom h-100 d-flex flex-column">
+                        <img src="${item.img}" class="card-img-top w-100" alt="${item.nama}" onerror="this.onerror=null; this.src='https://placehold.co/400x300/795548/FFFFFF?text=${encodeURIComponent(item.nama)}';">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-merah mb-2 align-self-start"><i class="fas fa-map-marker-alt"></i> ${item.asal}</span>
+                            <h4 class="card-title fw-bold text-coklat">${item.nama}</h4>
+                            <p class="card-text text-muted mb-4">${item.desc}</p>
+                            <div class="mt-auto">
+                                ${item.audio ? `<button class="btn btn-emas-custom w-100 mb-2" onclick="playMateriMusic('${item.audio}')"><i class="fas fa-music"></i> Putar Lagu</button>` : ''}
+                                ${item.youtube ? `<a href="${item.youtube}" target="_blank" class="btn btn-outline-danger w-100" style="border-radius:25px; font-weight:bold;"><i class="fab fa-youtube text-danger"></i> Buka di YouTube</a>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('container-rumah-adat').innerHTML = dataMateri.rumahAdat.map(createCard).join('');
+            document.getElementById('container-tarian').innerHTML = dataMateri.tarian.map(createCard).join('');
+            document.getElementById('container-pakaian').innerHTML = dataMateri.pakaian.map(createCard).join('');
+            document.getElementById('container-lagu').innerHTML = dataMateri.laguDaerah.map(createCard).join('');
+            document.getElementById('container-pancasila').innerHTML = dataMateri.pancasila.map(createCard).join('');
+            document.getElementById('container-agama').innerHTML = dataMateri.agama.map(createCard).join('');
+        }
+
+        // Setup Audio Background
+        const btnMusic = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        let isBgmPlaying = false;
+        
+        btnMusic.addEventListener('click', () => {
+            if(isBgmPlaying) {
+                bgMusic.pause();
+                btnMusic.innerHTML = '<i class="fas fa-music"></i>';
+            } else {
+                bgMusic.play();
+                btnMusic.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+            isBgmPlaying = !isBgmPlaying;
+        });
+
+        // --- AUDIO MATERI LAGU ---
+        let currentMateriAudio = null;
+        let currentAudioUrl = "";
+
+        function playMateriMusic(url) {
+            // Jika tombol lagu yang sama ditekan lagi, maka lagu akan di-pause
+            if (currentMateriAudio && currentAudioUrl === url && !currentMateriAudio.paused) {
+                currentMateriAudio.pause();
+                return;
+            }
+
+            // Otomatis matikan background music utama agar suara tidak bertabrakan
+            if (isBgmPlaying) {
+                bgMusic.pause();
+                btnMusic.innerHTML = '<i class="fas fa-music"></i>';
+                isBgmPlaying = false;
+            }
+
+            // Hentikan lagu materi lain yang mungkin sedang menyala
+            if (currentMateriAudio) {
+                currentMateriAudio.pause();
+            }
+
+            // Putar lagu yang baru dipilih
+            currentAudioUrl = url;
+            currentMateriAudio = new Audio(url);
+            currentMateriAudio.play().catch(e => console.log("Error memutar audio:", e));
+        }
+
+        // Variabel state Game
+        let currentSoalIndex = 0;
+        let correctAnswersCount = 0;
+        let score = 0;
+        let isAnswered = false;
+
+        // Buka halaman Game
+        function startQuiz() {
+            showSection('gameSection');
+            document.getElementById('gameIntro').style.display = 'block';
+            document.getElementById('gameArea').style.display = 'none';
+            document.getElementById('gameResult').style.display = 'none';
+        }
+
+        // Mulai jalankan kuis
+        function runQuiz() {
+            currentSoalIndex = 0;
+            correctAnswersCount = 0;
+            score = 0;
+            updateScoreBoard();
+            
+            document.getElementById('gameIntro').style.display = 'none';
+            document.getElementById('gameResult').style.display = 'none';
+            document.getElementById('gameArea').style.display = 'block';
+            
+            loadSoal();
+        }
+
+        function resetGameState() {
+            document.getElementById('gameArea').style.display = 'none';
+            document.getElementById('gameResult').style.display = 'none';
+            document.getElementById('gameIntro').style.display = 'block';
+        }
+
+        function updateScoreBoard() {
+            document.getElementById('currentScore').innerText = score;
+        }
+
+        function loadSoal() {
+            isAnswered = false;
+            const MathSoal = dataSoal[currentSoalIndex];
+            
+            document.getElementById('currentQuestionNum').innerText = currentSoalIndex + 1;
+            document.getElementById('totalQuestions').innerText = dataSoal.length;
+            document.getElementById('questionText').innerText = MathSoal.pertanyaan;
+            
+            // Tambahkan onerror fallback pada gambar soal game juga
+            const qImg = document.getElementById('questionImage');
+            qImg.src = MathSoal.gambar;
+            qImg.onerror = function() {
+                this.onerror = null;
+                this.src = `https://placehold.co/600x400/D32F2F/FFFFFF?text=${encodeURIComponent(MathSoal.pertanyaan.substring(0, 20))}`;
+            };
+            
+            // Reset feedback area
+            const feedbackArea = document.getElementById('feedbackArea');
+            feedbackArea.style.display = 'none';
+            
+            // Buat tombol opsi
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            MathSoal.opsi.forEach((opt, index) => {
+                const btnHtml = `
+                    <div class="col-md-6">
+                        <button class="option-btn" id="opt-${index}" onclick="checkAnswer(${index})">
+                            ${String.fromCharCode(65 + index)}. ${opt}
+                        </button>
+                    </div>
+                `;
+                optionsContainer.innerHTML += btnHtml;
+            });
+        }
+
+        
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return; // Cegah klik ganda
+            isAnswered = true;
+            
+            const MathSoal = dataSoal[currentSoalIndex];
+            const correctIndex = MathSoal.jawabanBenar;
+            
+            // Style tombol
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(btn => btn.style.cursor = 'not-allowed');
+            
+            const selectedBtn = document.getElementById(`opt-${selectedIndex}`);
+            const correctBtn = document.getElementById(`opt(` + correctIndex + `)`) || document.getElementById(`opt-${correctIndex}`);
+            
+            const feedbackText = document.getElementById('feedbackText');
+            const feedbackArea = document.getElementById('feedbackArea');
+            
+            if (selectedIndex === correctIndex) {
+                // Mainkan SFX Benar
+                sfxCorrect.currentTime = 0;
+                sfxCorrect.play().catch(e => console.log(e));
+
+                // Benar
+                selectedBtn.classList.add('correct');
+                correctAnswersCount++;
+                score = Math.round((correctAnswersCount / dataSoal.length) * 100);
+                updateScoreBoard();
+                
+                feedbackText.innerHTML = '<i class="fas fa-check-circle text-success"></i> Jawaban Benar!';
+                feedbackText.className = "fw-bold mb-3 text-success";
+            } else {
+                // Mainkan SFX Salah
+                sfxWrong.currentTime = 0;
+                sfxWrong.play().catch(e => console.log(e));
+
+                // Salah
+                selectedBtn.classList.add('wrong');
+                if (correctBtn) correctBtn.classList.add('correct'); // Tunjukkan yang benar
+                
+                feedbackText.innerHTML = '<i class="fas fa-times-circle text-danger"></i> Jawaban Salah!';
+                feedbackText.className = "fw-bold mb-3 text-danger";
+            }
+            
+            feedbackArea.style.display = 'block';
+            
+            // Ubah teks tombol next jika ini soal terakhir
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentSoalIndex === dataSoal.length - 1) {
+                nextBtn.innerHTML = 'Lihat Hasil Akhir <i class="fas fa-flag-checkered"></i>';
+                nextBtn.classList.replace('btn-primary-custom', 'btn-emas-custom');
+            } else {
+                nextBtn.innerHTML = 'Soal Selanjutnya <i class="fas fa-arrow-right"></i>';
+                nextBtn.classList.replace('btn-emas-custom', 'btn-primary-custom');
+            }
+        }
+
+        function nextQuestion() {
+            currentSoalIndex++;
+            
+            if (currentSoalIndex < dataSoal.length) {
+                loadSoal();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            // Mainkan SFX Selesai / Menang
+            sfxWin.currentTime = 0;
+            sfxWin.play().catch(e => console.log(e));
+
+            document.getElementById('gameArea').style.display = 'none';
+            const resultArea = document.getElementById('gameResult');
+            resultArea.style.display = 'block';
+            
+            document.getElementById('finalScore').innerText = score;
+            
+            const icon = document.getElementById('resultIcon');
+            if (score === 100) {
+                icon.innerHTML = '<i class="fas fa-crown text-warning"></i>';
+                icon.style.color = "var(--gold)";
+            } else if (score >= 60) {
+                icon.innerHTML = '<i class="fas fa-medal text-primary"></i>';
+                icon.style.color = "#007bff";
+            } else {
+                icon.innerHTML = '<i class="fas fa-star-half-alt text-secondary"></i>';
+                icon.style.color = "#6c757d";
+            }
+        }
+    </script>
+</body>
+</html>
